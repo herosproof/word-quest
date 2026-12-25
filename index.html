@@ -1262,7 +1262,7 @@ const sfxMiss=()=>tone(200,'triangle',.18,.22,0,120);
 // ── Voice clips (play if files exist in audio/ folder, silently skip if not) ──
 const VOICES={};
 const VOICE_LOADED={};
-['audio/lumi_ready.mp3','audio/lumi_go.mp3'].forEach(url=>{
+['audio/lumi_ready.mp3?v=2','audio/lumi_go.mp3?v=2'].forEach(url=>{
   const a=new Audio(url); a.preload='auto';
   VOICE_LOADED[url]=false;
   a.addEventListener('canplaythrough',()=>{VOICE_LOADED[url]=true;},{once:true});
@@ -1422,11 +1422,11 @@ function startGame(){
     gi.classList.remove('show');
     setTimeout(()=>{
       gt.textContent='READY?';gt.className='go-text pop';void gt.offsetWidth;gt.classList.add('pop');
-      if(!hasVoice('audio/lumi_ready.mp3')){tone(660,'square',.12,.13);tone(990,'square',.2,.13,.12);}playVoice('audio/lumi_ready.mp3');
+      if(!hasVoice('audio/lumi_ready.mp3?v=2')){tone(660,'square',.12,.13);tone(990,'square',.2,.13,.12);}playVoice('audio/lumi_ready.mp3?v=2');
       // Phase 3: GO!
       setTimeout(()=>{
         gt.textContent='GO! ✨';gt.classList.remove('pop');void gt.offsetWidth;gt.classList.add('pop');
-        if(!hasVoice('audio/lumi_go.mp3')){tone(660,'square',.12,.13);tone(990,'square',.2,.13,.12);}playVoice('audio/lumi_go.mp3');
+        if(!hasVoice('audio/lumi_go.mp3?v=2')){tone(660,'square',.12,.13);tone(990,'square',.2,.13,.12);}playVoice('audio/lumi_go.mp3?v=2');
         // Launch
         setTimeout(()=>{go.style.display='none';launchPlay();},1000);
       },1100);
